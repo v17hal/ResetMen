@@ -18,10 +18,10 @@ import {
   FacebookIcon,
   InstagramIcon,
   MapPinIcon,
-  QuoteIcon,
   YoutubeIcon,
 } from './icons';
 import { SiteHeader } from './site-header';
+import { TestimonialVideo } from './testimonial-video';
 
 /**
  * The homepage — client design of 26/11/2026 (docs/design/homepage-2026-11-26.jpg), built
@@ -274,7 +274,7 @@ function WhyChooseAndRelax() {
 
 function Feedback() {
   return (
-    <section id="testimonials" aria-labelledby="feedback" className="pb-8 pt-4 lg:pb-[calc(12*var(--d))] lg:pt-[calc(6*var(--d))]">
+    <section id="testimonials" aria-labelledby="feedback" className="pb-8 pt-4 lg:pb-[calc(14*var(--d))] lg:pt-[calc(6*var(--d))]">
       <div className={`${FRAME} px-4 lg:px-[calc(33*var(--d))]`}>
         <div className="lg:text-[calc(21*var(--d))]">
           <SectionTitle id="feedback" line={105}>
@@ -282,69 +282,45 @@ function Feedback() {
           </SectionTitle>
         </div>
 
-        <div className="mt-6 grid gap-8 lg:mt-[calc(12*var(--d))] lg:grid-cols-[calc(527*var(--d))_1fr] lg:gap-[calc(23*var(--d))]">
+        {/* Real customers' videos (client, 01/12/2026). Portrait, so side by side on a wide
+            screen and a row to swipe through on a phone. */}
+        <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:mt-[calc(14*var(--d))] lg:justify-center lg:gap-[calc(28*var(--d))] lg:overflow-visible lg:px-0 lg:pb-0">
           {TESTIMONIALS.map((testimonial, index) => (
-            <figure
-              key={testimonial.author}
-              className="flex flex-col gap-4 sm:flex-row sm:items-start lg:gap-[calc(15*var(--d))]"
+            <li
+              key={testimonial.video}
+              className="w-[62%] shrink-0 snap-center sm:w-[40%] lg:w-[calc(176*var(--d))]"
             >
-              <Thumbnail testimonial={testimonial} />
-              <div className="flex-1 lg:pt-[calc(18*var(--d))]">
-                <blockquote className="relative pl-8 lg:pl-[calc(20*var(--d))]">
-                  <QuoteIcon className="absolute left-0 top-1 h-4 w-6 text-[#2A3B39] lg:top-[calc(4*var(--d))] lg:h-[calc(12*var(--d))] lg:w-[calc(16*var(--d))]" />
-                  <p className="text-[16px] italic leading-relaxed text-[#3C4848] lg:text-[calc(14*var(--d))] lg:leading-[1.42]">
-                    {testimonial.quote}
-                  </p>
-                </blockquote>
-                <figcaption className="mt-2 pl-8 text-[13px] text-[#485454] lg:mt-[calc(8*var(--d))] lg:pl-[calc(20*var(--d))] lg:text-[calc(11*var(--d))]">
-                  — {testimonial.author}
-                </figcaption>
-                {index === 0 && MORE_VIDEOS_URL !== null && (
-                  <a
-                    href={MORE_VIDEOS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#304242] px-5 py-2 text-[14px] font-semibold text-[#304242] hover:bg-white lg:mt-[calc(18*var(--d))] lg:h-[calc(28*var(--d))] lg:gap-[calc(5*var(--d))] lg:px-[calc(13*var(--d))] lg:py-0 lg:text-[calc(11.5*var(--d))]"
-                  >
-                    Watch More Videos
-                    <ArrowRightIcon className="h-4 w-4 lg:h-[calc(11*var(--d))] lg:w-[calc(11*var(--d))]" />
-                  </a>
+              <figure>
+                <TestimonialVideo
+                  video={testimonial.video}
+                  poster={testimonial.poster}
+                  label={`Customer video ${index + 1}`}
+                />
+                {testimonial.caption !== null && (
+                  <figcaption className="mt-2 text-center text-[13px] text-[#485454] lg:mt-[calc(8*var(--d))] lg:text-[calc(11.5*var(--d))]">
+                    {testimonial.caption}
+                  </figcaption>
                 )}
-              </div>
-            </figure>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
+
+        {MORE_VIDEOS_URL !== null && (
+          <div className="mt-5 text-center lg:mt-[calc(16*var(--d))]">
+            <a
+              href={MORE_VIDEOS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#304242] px-5 py-2 text-[14px] font-semibold text-[#304242] hover:bg-white lg:h-[calc(28*var(--d))] lg:gap-[calc(5*var(--d))] lg:px-[calc(13*var(--d))] lg:py-0 lg:text-[calc(11.5*var(--d))]"
+            >
+              Watch More Videos
+              <ArrowRightIcon className="h-4 w-4 lg:h-[calc(11*var(--d))] lg:w-[calc(11*var(--d))]" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
-  );
-}
-
-function Thumbnail({ testimonial }: { testimonial: (typeof TESTIMONIALS)[number] }) {
-  const picture = (
-    <img
-      src={testimonial.image}
-      alt={`${testimonial.author}, a RESET customer`}
-      width={464}
-      height={270}
-      loading="lazy"
-      className="w-full rounded-lg object-cover shadow-[0_6px_18px_rgba(16,48,56,0.18)] sm:w-[260px] lg:h-[calc(135*var(--d))] lg:w-[calc(232*var(--d))] lg:rounded-[calc(6*var(--d))]"
-    />
-  );
-
-  // The picture already shows a play button, as in the design; it plays once there is a
-  // video to play.
-  if (testimonial.videoUrl === null) return <div className="shrink-0">{picture}</div>;
-
-  return (
-    <a
-      href={testimonial.videoUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="shrink-0"
-      aria-label={`Watch ${testimonial.author}'s video`}
-    >
-      {picture}
-    </a>
   );
 }
 

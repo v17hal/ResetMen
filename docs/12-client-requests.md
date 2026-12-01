@@ -5,6 +5,26 @@ chat history. Newest first. Earlier decisions are in [11 — Scope changes](11-s
 
 ---
 
+## 01/12/2026
+
+Forwarded without a message: four photos, a PDF ("Cold Plunge Therapy") and three videos,
+answering items 1 and 2 of 26/11.
+
+- **The five service photos.** The cards now use them in place of the cuts from the design:
+  Scientific Massage, the G5 machine, Cupping, the cold plunge (Ice Bath, from the PDF) and
+  Steam. They carry the image generator's ✦ mark in one corner, which the card crops leave
+  out.
+- **Three customers' videos**, portrait and with sound, 19 to 27 seconds each. *Customer
+  Feedback* now plays these in place. The design's two placeholder quotes and names
+  ("Rahul S.", "Sneha M.") are gone, because they were not these people's words. A name and a
+  line for each video can be added in `home-content.ts` once the client sends them.
+
+Still open from 26/11: the logo as a file, the social links, and whether Cupping, Ice Bath
+and Steam are bookable (they are photographed and advertised now, but not in the booking
+catalogue).
+
+---
+
 ## 26/11/2026
 
 A new homepage for resetmen.in, as one designed picture

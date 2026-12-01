@@ -69,31 +69,23 @@ export const WHY_CHOOSE: readonly { icon: string; label: string }[] = [
 ];
 
 export interface Testimonial {
-  readonly image: string;
-  readonly quote: string;
-  readonly author: string;
-  /** The customer's video, once the client sends it. Until then the picture does not play. */
-  readonly videoUrl: string | null;
+  /** A customer speaking to camera, portrait, with sound. */
+  readonly video: string;
+  /** A frame of it, shown until it is played. */
+  readonly poster: string;
+  /** Their name and words as they would like them shown — null until the client sends them. */
+  readonly caption: string | null;
 }
 
 /**
- * As in the design. These must be real customers and their own words — the client is to
- * confirm before launch, and send the videos the play buttons stand for.
+ * Real customers' videos, sent by the client on 01/12/2026. They replace the design's
+ * placeholder quotes ("Rahul S.", "Sneha M."), which stood for videos nobody had yet; no
+ * name or quote is put under a real person's face until the client supplies one.
  */
 export const TESTIMONIALS: readonly Testimonial[] = [
-  {
-    image: '/home/video-1.webp',
-    quote:
-      'RESET has truly helped me relax after long hours of work. The massage and ice bath are fantastic!',
-    author: 'Rahul S., Pune',
-    videoUrl: null,
-  },
-  {
-    image: '/home/video-2.webp',
-    quote: 'Excellent service, very professional staff. I feel more energetic now.',
-    author: 'Sneha M., Pune',
-    videoUrl: null,
-  },
+  { video: '/home/testimonial-1.mp4', poster: '/home/testimonial-1.jpg', caption: null },
+  { video: '/home/testimonial-2.mp4', poster: '/home/testimonial-2.jpg', caption: null },
+  { video: '/home/testimonial-3.mp4', poster: '/home/testimonial-3.jpg', caption: null },
 ];
 
 /** "Watch More Videos" — the shop's video channel. Hidden until there is one to link to. */
